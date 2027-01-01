@@ -1,0 +1,57 @@
+.crypto-shell {
+    max-width: 1180px;
+}
+
+.crypto-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px auto;
+    gap: 8px;
+    align-items: end;
+    margin-bottom: 16px;
+}
+
+.crypto-toolbar-markets {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.crypto-toolbar-filter {
+    grid-template-columns: 180px;
+}
+
+.crypto-token {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.crypto-token img {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--ui-background-secondary);
+}
+
+.crypto-detail {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid var(--ui-border);
+    border-radius: 8px;
+    background: var(--ui-background-secondary);
+}
+
+.crypto-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+}
+
+@media (max-width: 720px) {
+    .crypto-toolbar,
+    .crypto-toolbar-markets,
+    .crypto-toolbar-filter {
+        grid-template-columns: 1fr;
+    }
+}
