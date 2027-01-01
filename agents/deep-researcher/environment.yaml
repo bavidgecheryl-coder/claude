@@ -1,0 +1,5 @@
+# Unrestricted: web research can't list its hosts in advance, and the sandbox holds no credentials.
+config:
+  type: cloud
+  networking:
+    type: unrestricted
