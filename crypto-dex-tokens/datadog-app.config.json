@@ -1,0 +1,8 @@
+{
+    "$schema": "https://unpkg.com/@datadog/create-apps/dist/datadog-app.config.schema.json",
+    "datadogSite": "datadoghq.com",
+    "id": "40396805-f0a8-48e3-a3bd-347bc9417ae6",
+    "name": "Crypto DEX Tokens",
+    "description": "Search free crypto market prices and DEX token pairs without API keys.",
+    "tags": ["crypto", "dex", "tokens"]
+}
