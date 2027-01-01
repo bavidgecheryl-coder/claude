@@ -1,0 +1,20 @@
+# Test run. Fill in the IDs from claude-lock.json after `ant apply` and replace the question.
+# Create with: SID=$(ant beta:sessions create --transform id -r < agents/deep-researcher/session.yaml)
+agent: YOUR_AGENT_ID          # agent_...
+environment_id: YOUR_ENV_ID   # env_...
+budget: {type: limit, max_list_cost: {currency: USD, amount: "500"}}   # cents, i.e. $5
+initial_events:
+  - type: user.message
+    content:
+      - type: text
+        text: |
+          YOUR_RESEARCH_QUESTION
+  - type: user.define_outcome
+    description: A research report that fully answers the user's question, organized by sub-question, grounded in authoritative sources with inline citations, and closed by a confidence-and-gaps section.
+    rubric:
+      type: text
+      content: |-
+        - The report directly answers the question that was asked, organized by the sub-questions it was decomposed into.
+        - Every non-obvious claim has an inline citation, and the cited sources are authoritative for that claim (primary sources, official documentation, or peer-reviewed work where available).
+        - Disagreements between sources are surfaced rather than smoothed over, with a reasoned judgement on which source is more credible.
+        - The report ends with a confidence-and-gaps section that names where coverage was thin, where sources conflicted, and what remains uncertain.
