@@ -20,7 +20,10 @@ _OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
 def calculator(expression: str) -> str:
     def ev(n):
         if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)): return n.value
-        if isinstance(n, ast.BinOp) and type(n.op) in _OPS: return _OPS[type(n.op)](ev(n.left), ev(n.right))
+        if isinstance(n, ast.BinOp) and type(n.op) in _OPS:
+            l, r = ev(n.left), ev(n.right)
+            if isinstance(n.op, ast.Pow) and abs(r) > 1000: raise ValueError("exponent too large")
+            return _OPS[type(n.op)](l, r)
         if isinstance(n, ast.UnaryOp) and type(n.op) in _OPS: return _OPS[type(n.op)](ev(n.operand))
         raise ValueError("unsupported expression")
     return str(ev(ast.parse(expression, mode="eval").body))
@@ -31,6 +34,11 @@ def current_time(_: str = "") -> str:
 def fetch_url(url: str) -> str:
     """Fetch a web page and return plain text (first 4000 chars)."""
     if not url.startswith(("http://", "https://")): return "error: http(s) only"
+    import ipaddress, socket
+    host = urllib.parse.urlparse(url).hostname or ""
+    for info in socket.getaddrinfo(host, None):
+        ip = ipaddress.ip_address(info[4][0])
+        if ip.is_private or ip.is_loopback or ip.is_link_local: return "error: private addresses blocked"
     req = urllib.request.Request(url, headers={"User-Agent": "free-agent/1.0"})
     with urllib.request.urlopen(req, timeout=15) as r:
         html = r.read(500_000).decode("utf-8", "replace")

@@ -9,9 +9,9 @@ class H(BaseHTTPRequestHandler):
         data = open(p, "rb").read()
         self.send_response(200); self.send_header("Content-Type", "text/html"); self.end_headers(); self.wfile.write(data)
     def do_POST(self):
-        n = int(self.headers.get("Content-Length", 0))
-        req = json.loads(self.rfile.read(n))
         try:
+            n = int(self.headers.get("Content-Length", 0))
+            req = json.loads(self.rfile.read(n))
             answer, trace = agent.run(req["message"], req.get("history"))
             out = {"answer": answer, "trace": trace}
         except Exception as e:
